@@ -76,14 +76,3 @@ Na etapa de implantação (*Deployment*), o modelo campeão foi aplicado sobre o
 * **Banco de Dados:** PostgreSQL
 
 ---
-
-## 📁 Estrutura do Repositório
-
-```text
-├── data/
-│   └── Modelo_Dimensional_v2_Apex_PowerBI.xlsx   # Base de dados dimensional
-├── notebooks/
-│   └── modelagem_churn_apex.ipynb                # Pipeline de snapshots, treino e avaliação
-├── docs/
-│   └── Entrega_Final_Os_Desalocados.docx         # Relatório técnico completo (CRISP-DM)
-└── README.md
