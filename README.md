@@ -1,4 +1,4 @@
-# 🥊 Predição de Evasão (Churn) — Matos Fight
+# 🥊 Predição de Evasão (Churn) — Matos Fight Team 
 
 Projeto de Ciência de Dados e *Machine Learning* desenvolvido para prever a probabilidade de cancelamento de alunos da academia **Matos Fight** em um horizonte de **60 dias**, permitindo ações preventivas de retenção.
 
