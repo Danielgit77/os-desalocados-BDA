@@ -1,16 +1,89 @@
 # os-desalocados-BDA
 
-🥋 Predição de Evasão (Churn) Projeto de Machine Learning estruturado segundo a metodologia CRISP-DM, desenvolvido para prever o risco de cancelamento (churn) de alunos em um estúdio de artes marciais (Fight Team), permitindo ações preventivas de retenção comercial e pedagógica.Instituição: Faculdade ImpactaGrupo: Os DesalocadosPeríodo de Referência dos Dados: Outubro/2025 a Setembro/2026📋 Sobre o ProjetoA evasão de alunos impacta diretamente a previsibilidade de receita e o planejamento de turmas de uma academia de artes marciais. Quando um aluno deixa de frequentar as aulas ou atrasa pagamentos, o cancelamento formal costuma ocorrer semanas depois, reduzindo a janela de oportunidade para uma abordagem de retenção eficaz.🎯 ObjetivoDesenvolver um modelo preditivo capaz de estimar a probabilidade de um aluno ativo cancelar sua matrícula em um horizonte de 60 dias, segmentando a base ativa em faixas de risco (Alto, Médio e Baixo) para priorização pela equipe de gestão.🔄 Metodologia (CRISP-DM)O projeto foi conduzido seguindo as 6 etapas do CRISP-DM:Entendimento do Negócio: Definição do problema, critérios de sucesso de negócio (redução do churn e aumento de retenção) e critérios técnicos (ROC-AUC $\ge 0,75$, separação por aluno para evitar data leakage).Entendimento dos Dados: Análise exploratória de uma base sintética com 1.000 alunos, 12.500 presenças, 8.600 faturas e 311 cancelamentos ao longo de 12 meses.Preparação dos Dados: Construção de 6.293 snapshots mensais (observações aluno-mês) com 25 variáveis preditoras comportamentais, financeiras e cadastrais, garantindo ausência de vazamento temporal (data leakage).Modelagem: Treinamento e comparação via validação cruzada (GroupKFold por id_aluno) de 4 algoritmos:Regressão LogísticaÁrvore de DecisãoRandom ForestGradient BoostingAvaliação: Seleção da Regressão Logística como modelo campeão, alcançando ROC-AUC de 0,752 no conjunto de teste final (25% dos alunos reservados).Implantação (Deployment): Pontuação (scoring) da base ativa de Setembro/2026 (689 alunos), estruturação de tabela de saída para integração com PostgreSQL / Power BI e definição de plano de ação comercial.📊 Principais Resultados e InsightsComparação de Modelos (Teste Final)ModeloROC-AUC (Teste)PR-AUC (Teste)Regressão Logística (Campeão)0,7520,322Gradient Boosting0,7220,289Random Forest0,7230,287Árvore de Decisão0,7020,255Fatores que Mais Influenciam o ChurnSinais Financeiros (Maior peso): Atraso na última fatura, quantidade de faturas em atraso nos últimos 90 dias e razão entre valor pago e cobrado.Sinais de Engajamento: Recência da última presença, queda de frequência em relação à média histórica e volume de aulas nos últimos 30/60 dias.Perfil Cadastral e Contrato: Tipo de plano (mensal vs. recorrente) e tempo de casa (tenure).Segmentação da Base Ativa (Setembro/2026 — 689 alunos)🔴 Risco Alto: 138 alunos (20,0%) — Prioridade máxima para contato ativo.🟡 Risco Médio: 207 alunos (30,0%) — Acompanhamento preventivo pelos instrutores.🟢 Risco Baixo: 344 alunos (50,0%) — Manutenção da rotina e engajamento padrão.🛠️ Tecnologias UtilizadasLinguagem: Python 3Manipulação e Análise de Dados: pandas, numpy, openpyxlMachine Learning e Pré-processamento: scikit-learn (LogisticRegression, RandomForestClassifier, GradientBoostingClassifier, DecisionTreeClassifier, StandardScaler, OneHotEncoder, ColumnTransformer, Pipeline, GroupKFold)Visualização de Dados: matplotlib, seabornAmbiente & BI: Jupyter Notebook, PostgreSQL (modelagem de saída), Power BI📁 Estrutura do Repositório├── data/
-│   └── Modelo_Dimensional_v2_Apex_PowerBI.xlsx   # Base de dados dimensional (alunos, contratos, presenças, pagamentos)
-├── docs/
-│   └── Entrega Final - Os Desalocados.docx       # Relatório técnico completo (CRISP-DM + Extensão)
+# 🥊 Predição de Evasão (Churn)
+
+Projeto de Ciência de Dados e *Machine Learning* desenvolvido para prever a probabilidade de cancelamento de alunos de uma academia de artes marciais em um horizonte de **60 dias**, permitindo ações preventivas de retenção.
+
+> **Instituição:** Faculdade Impacta  
+> **Grupo:** Os Desalocados  
+> **Metodologia:** CRISP-DM (*Cross-Industry Standard Process for Data Mining*)
+
+---
+
+## 📋 Sobre o Projeto
+
+A retenção de alunos é um dos maiores desafios operacionais e financeiros em academias e estúdios de artes marciais. Quando o cancelamento ocorre sem aviso prévio, a perda de receita recorrente já aconteceu.
+
+Este projeto transforma o histórico transacional e comportamental dos alunos em um **sistema preventivo de alerta de evasão**, classificando a base ativa em faixas de risco (**Alto**, **Médio** e **Baixo**) para apoiar a tomada de decisão da equipe comercial e de atendimento.
+
+### 🎯 Objetivos
+* **Negócio:** Reduzir a taxa de cancelamento (*churn*) por meio de abordagens proativas antes do desligamento definitivo.
+* **Técnico:** Construir um pipeline preditivo livre de vazamento temporal (*data leakage*) utilizando *snapshots* mensais e comparar diferentes algoritmos de classificação supervisionada.
+
+---
+
+## 📊 Base de Dados e Engenharia de Atributos
+
+Os dados utilizados referem-se a uma base sintética estruturada no modelo dimensional (`Modelo_Dimensional_v2_Apex_PowerBI.xlsx`), cobrindo o período de **outubro de 2025 a setembro de 2026**:
+
+* **1.000 alunos** cadastrados na base histórica.
+* **6.293 observações mensais (*snapshots*)** construídas ao final de cada mês de referência.
+* **25 variáveis preditoras**, divididas em:
+  * **Frequência e Engajamento:** Total de check-ins, média de treinos por semana, variação de frequência e dias desde o último treino (recência).
+  * **Financeiro e Adimplência:** Quantidade de faturas em atraso, dias de atraso acumulado, valor do plano e histórico de pagamentos.
+  * **Perfil Cadastral e Contrato:** Tempo de casa (*tenure*), modalidade principal, tipo de plano, idade e canal de aquisição.
+* **Variável Alvo (`churn_60d`):** Indica se o aluno ativo na data de corte cancelou a matrícula nos **60 dias seguintes**.
+
+---
+
+## 🤖 Modelagem e Resultados
+
+Para garantir uma avaliação realista, **25% dos alunos** foram separados exclusivamente para o conjunto de teste final (divisão agrupada por ID do aluno, evitando que registros do mesmo aluno aparecessem no treino e no teste).
+
+Foram avaliados quatro algoritmos de classificação:
+
+| Modelo | ROC-AUC (Teste) | Observações |
+| :--- | :---: | :--- |
+| **Regressão Logística (Campeão)** | **0,752** | Melhor capacidade de generalização, estabilidade e interpretabilidade |
+| **Gradient Boosting** | 0,738 | Bom desempenho, mas com maior complexidade |
+| **Random Forest** | 0,729 | Menor sensibilidade em comparação aos modelos lineares |
+| **Árvore de Decisão** | 0,681 | *Baseline* interpretável, porém com maior variância |
+
+### 🔍 Principais Fatores de Evasão
+A análise de importância das variáveis (*feature importance* e coeficientes da Regressão Logística) revelou que:
+1. **Inadimplência e Atrasos de Pagamento** são os sinais preditivos mais fortes de cancelamento iminente.
+2. **Queda na Frequência Recente** (aumento nos dias sem treinar) precede fortemente o pedido de desligamento.
+3. **Tempo de Permanência (*Tenure*)** atua como fator protetor: alunos nos primeiros meses apresentam maior vulnerabilidade.
+
+---
+
+## 🚀 Implantação e Saída para Negócio
+
+Na etapa de implantação (*Deployment*), o modelo campeão foi aplicado sobre os **689 alunos ativos em setembro de 2026**, gerando uma tabela de escoragem pronta para integração com **PostgreSQL** e visualização no **Power BI**:
+
+* 🔴 **Risco Alto:** Prioridade máxima para contato ativo da equipe de retenção / oferta de renegociação.
+* 🟡 **Risco Médio:** Ações de engajamento (convite para aulas especiais, acompanhamento de treino).
+* 🟢 **Risco Baixo:** Fluxo normal de relacionamento.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+* **Linguagem:** Python 3.10+
+* **Manipulação de Dados:** `pandas`, `numpy`, `openpyxl`
+* **Machine Learning:** `scikit-learn`
+* **Visualização de Dados:** `matplotlib`, `seaborn`, Power BI
+* **Banco de Dados:** PostgreSQL
+
+---
+
+## 📁 Estrutura do Repositório
+
+```text
+├── data/
+│   └── Modelo_Dimensional_v2_Apex_PowerBI.xlsx   # Base de dados dimensional
 ├── notebooks/
-│   └── modelagem_churn_apex.ipynb                # Pipeline completo de engenharia de atributos, treino e avaliação
-└── README.md                                     # Documentação do projeto
-🚀 Como Executar o ProjetoClone o repositório:git clone https://github.com/seu-usuario/seu-repositorio.git
-cd seu-repositorio
-Crie um ambiente virtual e instale as dependências:python -m venv venv
-source venv/bin/activate  # No Windows: venv\Scripts\activate
-pip install pandas numpy scikit-learn matplotlib seaborn openpyxl jupyter
-Execute o Jupyter Notebook:jupyter notebook notebooks/modelagem_churn_apex.ipynb
-Certifique-se de que o arquivo Modelo_Dimensional_v2_Apex_PowerBI.xlsx esteja no caminho 
+│   └── modelagem_churn_apex.ipynb                # Pipeline de snapshots, treino e avaliação
+├── docs/
+│   └── Entrega_Final_Os_Desalocados.docx         # Relatório técnico completo (CRISP-DM)
+└── README.md
