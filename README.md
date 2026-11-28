@@ -22,7 +22,7 @@ Este projeto transforma o histórico transacional e comportamental dos alunos da
 
 ## 📊 Base de Dados e Engenharia de Atributos
 
-Os dados utilizados referem-se à base estruturada no modelo dimensional (`Modelo_Dimensional_v2_Apex_PowerBI.xlsx`), cobrindo o período de **outubro de 2025 a setembro de 2026**:
+Os dados utilizados referem-se à base estruturada no modelo dimensional (`Modelo_Dimensional_v2_PowerBI.xlsx`), cobrindo o período de **outubro de 2025 a setembro de 2026**:
 
 * **1.000 alunos** cadastrados na base histórica.
 * **6.293 observações mensais (*snapshots*)** construídas ao final de cada mês de referência.
