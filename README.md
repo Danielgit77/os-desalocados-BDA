@@ -1,8 +1,6 @@
-# os-desalocados-BDA
+# 🥊 Predição de Evasão (Churn) — Matos Fight
 
-# 🥊 Predição de Evasão (Churn)
-
-Projeto de Ciência de Dados e *Machine Learning* desenvolvido para prever a probabilidade de cancelamento de alunos de uma academia de artes marciais em um horizonte de **60 dias**, permitindo ações preventivas de retenção.
+Projeto de Ciência de Dados e *Machine Learning* desenvolvido para prever a probabilidade de cancelamento de alunos da academia **Matos Fight** em um horizonte de **60 dias**, permitindo ações preventivas de retenção.
 
 > **Instituição:** Faculdade Impacta  
 > **Grupo:** Os Desalocados  
@@ -14,7 +12,7 @@ Projeto de Ciência de Dados e *Machine Learning* desenvolvido para prever a pro
 
 A retenção de alunos é um dos maiores desafios operacionais e financeiros em academias e estúdios de artes marciais. Quando o cancelamento ocorre sem aviso prévio, a perda de receita recorrente já aconteceu.
 
-Este projeto transforma o histórico transacional e comportamental dos alunos em um **sistema preventivo de alerta de evasão**, classificando a base ativa em faixas de risco (**Alto**, **Médio** e **Baixo**) para apoiar a tomada de decisão da equipe comercial e de atendimento.
+Este projeto transforma o histórico transacional e comportamental dos alunos da **Matos Fight** em um **sistema preventivo de alerta de evasão**, classificando a base ativa em faixas de risco (**Alto**, **Médio** e **Baixo**) para apoiar a tomada de decisão da equipe comercial e de atendimento.
 
 ### 🎯 Objetivos
 * **Negócio:** Reduzir a taxa de cancelamento (*churn*) por meio de abordagens proativas antes do desligamento definitivo.
@@ -24,7 +22,7 @@ Este projeto transforma o histórico transacional e comportamental dos alunos em
 
 ## 📊 Base de Dados e Engenharia de Atributos
 
-Os dados utilizados referem-se a uma base sintética estruturada no modelo dimensional (`Modelo_Dimensional_v2_Apex_PowerBI.xlsx`), cobrindo o período de **outubro de 2025 a setembro de 2026**:
+Os dados utilizados referem-se à base estruturada no modelo dimensional (`Modelo_Dimensional_v2_Apex_PowerBI.xlsx`), cobrindo o período de **outubro de 2025 a setembro de 2026**:
 
 * **1.000 alunos** cadastrados na base histórica.
 * **6.293 observações mensais (*snapshots*)** construídas ao final de cada mês de referência.
